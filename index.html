@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d50"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Weihnachtszauber – Noch einmal schlafen</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<style>
+*{box-sizing:border-box} :root{font-family:ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif;color:#fff4d8;background:#10213e}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 25%,#365f83,#10213e 75%);display:flex;flex-direction:column;align-items:center}
+main{width:min(1200px,100%);padding:clamp(12px,2.4vw,28px);display:grid;gap:12px}
+header{text-align:center;position:relative} h1{font-size:clamp(22px,4vw,42px);font-weight:700;letter-spacing:-.04em;margin:4px 0;color:#ffdfa0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:#d4e4ef}
+.stage{position:relative;overflow:hidden;border:1px solid #ffffff36;border-radius:32px;background:#1a3b60;box-shadow:0 20px 70px #040e2580;isolation:isolate}
+.stage svg{display:block;width:100%;height:auto}.stage .daySky{opacity:0;transition:opacity 1s}.stage.day .daySky{opacity:1}.stage.day .nightOnly{opacity:.15}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.story{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:75%;text-align:center;pointer-events:none}
+.story span{background:#102743c9;border:1px solid #ffdc8d60;border-radius:100px;padding:7px 17px;display:inline-block;font-size:clamp(10px,2vw,17px);box-shadow:0 4px 12px #0002}
+.count{text-align:center;background:linear-gradient(145deg,#fff1ce,#f3d9a1);color:#623d39;border:2px solid #fff4d5;border-radius:26px;padding:14px 12px 12px;box-shadow:0 6px 25px #0b152d70,inset 0 0 25px #dca35b33}
+h2{font-size:clamp(24px,5vw,47px);line-height:1.04;margin:0;font-weight:850;letter-spacing:-.045em} .subtitle{font-size:clamp(13px,2vw,19px);margin:7px 0;color:#79534a}
+.moons{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto 4px;max-width:660px}
+.token{width:clamp(29px,5.5vw,49px);height:clamp(29px,5.5vw,49px);display:grid;place-items:center;border-radius:50%;background:#7d9bb8;border:1px solid #486b8d55;box-shadow:inset 0 2px 6px #fff4}
+.token.done{background:#f6cb73;border-color:#c8943e}.token svg{width:73%;height:73%;filter:drop-shadow(0 2px 2px #50301040)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:50px;border-radius:22px;border:1px solid #ffffff55;background:#304e70;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation}
+button.primary{color:#49321c;background:linear-gradient(#ffe9a9,#edbc68);border-color:#ffebbe;box-shadow:0 4px 0 #9e703e} button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:3px}
+button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}footer{text-align:center;font-size:12px;color:#c3d6e5}footer button{min-height:36px;font-size:12px;padding:6px 12px;background:transparent;border-color:transparent}
+dialog{max-width:min(440px,92vw);width:100%;border:1px solid #e8c788;border-radius:24px;padding:24px;background:#1e3554;color:#fff2d6}dialog::backdrop{background:#06142bcc}dialog h2{font-size:26px}label{display:grid;gap:5px;margin:13px 0;font-size:14px}input{font:inherit;padding:12px;border-radius:10px;border:1px solid #c9d7e5;background:#fff;color:#152743;width:100%}input[type=checkbox]{width:auto} .check{display:flex;align-items:center;gap:8px}.hint{font-size:12px;color:#ccd8e4}#previewFlag{font-size:12px;text-align:center;color:#ffde9c;margin:0}#previewFlag[hidden]{display:none}
+#sleigh{transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}.bob{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.glow{animation:glow 3s ease-in-out infinite alternate}.smoke{animation:smoke 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.twinkle{animation:glow 2.4s ease-in-out infinite alternate}.blink{animation:blink 6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes glow{0%{opacity:.55}100%{opacity:1}}@keyframes smoke{50%{transform:translate(8px,-8px);opacity:.2}}@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@media(min-width:850px) and (orientation:landscape){main{grid-template-columns:1.35fr 1fr;align-items:center;min-height:96svh}header{grid-column:1/-1}.stage{grid-row:2/5}.count{align-self:end}.actions{align-self:start}footer{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Eine kleine Reise bis Weihnachten</div><h1 id="heading">Weihnachtszauber</h1></header>
+<section class="stage" id="stage" aria-label="Märchenhafte Weihnachtsreise vom Nordpol zum Zuhause">
+<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">Verschneites Tal mit Weihnachtsmann, Rentier und leuchtender Reiseroute</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122344"/><stop offset=".65" stop-color="#527ea0"/><stop offset="1" stop-color="#b9c9d7"/></linearGradient>
+<linearGradient id="day" x2="0" y2="1"><stop stop-color="#649dc7"/><stop offset="1" stop-color="#ffe4c5"/></linearGradient>
+<linearGradient id="snowbank" x2=".2" y2="1"><stop stop-color="#fff5ea"/><stop offset=".6" stop-color="#d8e6ef"/><stop offset="1" stop-color="#a8bfd5"/></linearGradient>
+<linearGradient id="pine" x2="1" y2=".8"><stop stop-color="#658a83"/><stop offset="1" stop-color="#244b56"/></linearGradient>
+<linearGradient id="red" x2="1" y2=".9"><stop stop-color="#e88678"/><stop offset=".45" stop-color="#b83d4b"/><stop offset="1" stop-color="#752c41"/></linearGradient>
+<linearGradient id="wood" x2="1" y2="1"><stop stop-color="#c88a5e"/><stop offset="1" stop-color="#79503e"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b1"/><stop offset=".55" stop-color="#e8b459"/><stop offset="1" stop-color="#a66a35"/></linearGradient>
+<radialGradient id="face" cx=".35" cy=".2" r=".9"><stop stop-color="#ffddbb"/><stop offset=".8" stop-color="#eaa781"/><stop offset="1" stop-color="#c67b63"/></radialGradient>
+<radialGradient id="fur"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d5d9de"/></radialGradient>
+<radialGradient id="light"><stop stop-color="#fff2b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffc16a" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon"><stop stop-color="#fff4c9"/><stop offset="1" stop-color="#e6c384"/></radialGradient>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#152a44" flood-opacity=".35"/></filter>
+<g id="tree"><path d="M-5 0h10v45H-5z" fill="#806251"/><path d="M0-108Q-18-73-35-55L-21-56Q-32-32-48-15L-29-17Q-44 6-59 13Q0 30 59 13Q43-1 29-17L48-15Q30-37 21-56L35-55Q13-77 0-108" fill="url(#pine)"/><path d="M0-108Q-14-79-28-63Q-8-51 9-63L20-58Q8-84 0-108M-20-42Q-36-20-43-17Q-14-7 5-23L36-17 20-42Q0-31-20-42M-31-9Q-44 8-53 12Q-10 26 12 9L49 13 30-7Q0 7-31-9" fill="#eaf3f3"/></g>
+<g id="house" filter="url(#shadow)"><path d="M-68-15h136v104H-68z" fill="url(#wood)"/><path d="M-69 7H69M-69 25H69M-69 43H69M-69 61H69" stroke="#573e37" opacity=".27" stroke-width="2"/><path d="M35-39h19v49H35z" fill="#76534a"/><path d="M30-40h28v8H30z" fill="#f3f5f2"/><path class="smoke" d="M45-43q-23-18 2-29t-4-27q34 15 13 34t2 22" fill="#e9e9ee" opacity=".45"/><path d="M-83-9L0-85 83-9Z" fill="#7b4851"/><path d="M-91-7L-8-85Q0-93 8-85L91-7 77 3 0-68-77 3Z" fill="url(#snowbank)"/><circle cx="0" cy="-29" r="13" fill="#ffe2a0" stroke="#6b4c42" stroke-width="4"/><path d="M0-39v20M-10-29h20" stroke="#996b4f" stroke-width="3"/><g fill="#ffdf91" stroke="#69493c" stroke-width="5"><rect x="-53" y="12" width="32" height="36" rx="6"/><rect x="21" y="12" width="32" height="36" rx="6"/></g><path d="M-37 13v34M-52 30h30M37 13v34M22 30h30" stroke="#a16b4b" stroke-width="3"/><path d="M-17 89V53q0-20 17-20t17 20v36" fill="#4a766e" stroke="#68473b" stroke-width="4"/><circle cx="10" cy="68" r="3" fill="#fce2a0"/><path d="M-72 89q34-9 72 0t72 0" fill="#e8f1f3"/><g class="glow"><circle cx="-37" cy="30" r="35" fill="url(#light)"/><circle cx="37" cy="30" r="35" fill="url(#light)"/></g></g>
+<g id="star"><path d="M0-12 3.8-4 12-3 6 3 7 11 0 7-7 11-6 3-12-3-3.8-4Z" fill="url(#gold)" stroke="#ffedb9" stroke-width="1"/></g>
+<g id="reindeer"><ellipse cx="-5" cy="8" rx="34" ry="20" fill="#ad7958"/><path d="M-27 19l-5 22m24-22 8 22m14-25 16 15" stroke="#80543f" stroke-width="8" stroke-linecap="round"/><path d="M-34 40h8m24 1h8m23-9 7 1" stroke="#493a38" stroke-width="5" stroke-linecap="round"/><path d="M11 3L22-23" stroke="#ad7958" stroke-width="20" stroke-linecap="round"/><ellipse cx="28" cy="-24" rx="21" ry="18" fill="#c68e65"/><ellipse cx="43" cy="-19" rx="15" ry="10" fill="#e5b28a"/><ellipse cx="55" cy="-20" rx="6" ry="5" fill="#ac3c46"/><ellipse cx="31" cy="-28" rx="3.5" ry="5" fill="#332e3b"/><path d="M17-35 5-48q17-4 22 10M30-37 43-48q8 11-6 17" fill="#c38a65"/><path d="M21-36 17-57 8-64m9 13 9-10m11 24 7-23 11-5m-11 13-7-10" fill="none" stroke="#805d4e" stroke-width="4" stroke-linecap="round"/><path d="M10-2 28 3" stroke="#b53f50" stroke-width="8"/><circle cx="26" cy="6" r="5" fill="url(#gold)"/></g>
+</defs>
+<rect width="900" height="640" fill="url(#sky)"/><rect class="daySky" width="900" height="640" fill="url(#day)"/>
+<g class="nightOnly"><circle cx="748" cy="100" r="100" fill="url(#light)" opacity=".55"/><circle cx="748" cy="100" r="51" fill="url(#moon)"/><g opacity=".13" fill="#a48463"><circle cx="731" cy="83" r="13"/><circle cx="765" cy="115" r="16"/><circle cx="771" cy="77" r="7"/></g><g id="skyStars"></g></g>
+<path d="M0 279 125 135 240 274 331 170 449 292 571 144 702 282 814 173 900 252V430H0Z" fill="#7a9ab8"/><path d="M53 219 125 135 195 220 145 194 125 205 105 183ZM268 241 331 170 397 242 340 221 326 207 307 227ZM501 220 571 144 643 220 583 195 565 211 549 190ZM767 223 814 173 864 228 825 208 804 217Z" fill="#dbe9ef"/>
+<path d="M0 345Q180 258 360 328T690 305Q800 267 900 328V640H0Z" fill="#a6bfd3"/><path d="M0 409Q174 317 350 403T670 368Q800 333 900 394V640H0Z" fill="url(#snowbank)"/>
+<g opacity=".68"><use href="#tree" transform="translate(24 326) scale(.7)"/><use href="#tree" transform="translate(220 337) scale(.54)"/><use href="#tree" transform="translate(315 343) scale(.75)"/><use href="#tree" transform="translate(470 348) scale(.58)"/><use href="#tree" transform="translate(610 317) scale(.77)"/><use href="#tree" transform="translate(872 325) scale(.75)"/></g>
+<path d="M0 504Q210 434 423 505T900 464V640H0Z" fill="url(#snowbank)"/><path d="M0 590Q240 540 430 591T900 560V640H0Z" fill="#f3f0e9"/>
+<g transform="translate(115 305) scale(.78)"><use href="#house"/><rect x="-64" y="98" width="128" height="29" rx="12" fill="#284c65"/><text y="118" text-anchor="middle" fill="#fff3cd" font-size="17" font-weight="700">Nordpol</text></g>
+<g transform="translate(784 330) scale(.9)"><use href="#house"/><path d="M0-30q-9-10-13 0t13 14q19-11 13-14t-13 0" fill="#c76867" transform="translate(0 28) scale(.65)"/><rect x="-79" y="101" width="158" height="28" rx="12" fill="#284c65"/><text id="homeLabel" y="120" text-anchor="middle" fill="#fff3cd" font-size="15" font-weight="700">Dein Zuhause</text></g>
+<path id="route" d="M132 274 C220 190 288 345 375 270 S510 173 585 259 S686 318 766 276" fill="none" stroke="#354d69" stroke-width="11" opacity=".28" stroke-linecap="round"/>
+<use href="#route" stroke="#ffe0a2" stroke-width="3" stroke-dasharray="2 13" opacity="1"/><g id="routeDots"></g>
+<g id="sleigh" transform="translate(132 274)"><g class="bob" transform="translate(0 -38)"><g transform="translate(0 -23) scale(.66)" filter="url(#shadow)"><path d="M-100 31h83q14 0 17-14" stroke="#ffe3a2" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-86 10v19m53-19v19" stroke="#b97d44" stroke-width="5"/><path d="M-103-27q10 40 21 41h58q16 0 23-38l-18 6-14-7-22 7-25-3Z" fill="url(#red)" stroke="#f8cc79" stroke-width="3"/><path d="M-89-23v-28h29v28" fill="#6d9d89" stroke="#ebcc82" stroke-width="3"/><path d="M-74-51v28m-15-16h29" stroke="#ffe2a6" stroke-width="3"/><circle cx="-43" cy="-42" r="16" fill="url(#face)"/><path d="M-61-44q5-35 27-21l12 16-36 8Z" fill="url(#red)"/><circle cx="-25" cy="-61" r="6" fill="#fff4df"/><path d="M-61-44l31-5" stroke="#fff4df" stroke-width="7" stroke-linecap="round"/><path d="M-56-38q12 11 25-2-2 20-13 21t-12-19" fill="#fff7ed"/><circle cx="-37" cy="-43" r="2" fill="#41333c"/><path d="M-56-19q10-8 22 0l8 13h-35Z" fill="url(#red)"/><path d="M-8-12 36-8" stroke="#d7a96a" stroke-width="2"/><use href="#reindeer" transform="translate(70 -11) scale(.8)"/></g></g></g>
+<use href="#tree" transform="translate(36 553) scale(1.2)"/><use href="#tree" transform="translate(871 568) scale(1.26)"/>
+<g transform="translate(235 538)" filter="url(#shadow)"><ellipse cx="0" cy="72" rx="108" ry="16" fill="#7893ac" opacity=".28"/>
+<!-- Friendly, rounded storybook Santa -->
+<path d="M-62 62q-17 0-19 19h65l-2-23M15 58l-2 23h67q-2-17-20-19" fill="#3f3541"/>
+<path d="M-58-22Q-91 4-77 51Q0 80 77 51Q91 4 58-22Z" fill="url(#red)"/>
+<path d="M-61-8q-30 4-38 35" fill="none" stroke="#a43c4b" stroke-width="25" stroke-linecap="round"/><circle cx="-100" cy="28" r="14" fill="#fff3e1"/><path d="M63-9q29-11 38-42" fill="none" stroke="#b64452" stroke-width="26" stroke-linecap="round"/><path d="M94-48l15 4" stroke="#fff1df" stroke-width="14" stroke-linecap="round"/><ellipse cx="110" cy="-61" rx="14" ry="19" fill="#985340" transform="rotate(22 110 -61)"/>
+<path d="M-75 38q75 18 150 0v19q-75 20-150 0Z" fill="#453542"/><rect x="-15" y="39" width="30" height="25" rx="6" fill="url(#gold)"/><rect x="-8" y="46" width="16" height="11" rx="2" fill="#453542"/>
+<circle cx="0" cy="-53" r="60" fill="url(#fur)"/><ellipse cx="0" cy="-66" rx="48" ry="46" fill="url(#face)"/>
+<path d="M-52-45Q-61-9-31 13Q0 42 31 13Q61-9 52-45Q35-29 0-38Q-35-29-52-45" fill="url(#fur)"/><path d="M-33-4Q-24 18 0 24M34-5Q25 17 10 22" fill="none" stroke="#c1cbd2" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+<g class="blink" fill="#344c66"><ellipse cx="-18" cy="-69" rx="6" ry="8"/><ellipse cx="18" cy="-69" rx="6" ry="8"/><g fill="white"><circle cx="-16" cy="-72" r="2"/><circle cx="20" cy="-72" r="2"/></g></g>
+<path d="M-28-83q10-7 19 0m18 0q10-7 19 0" fill="none" stroke="#fff6e8" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="-32" cy="-52" rx="11" ry="6" fill="#e7807b" opacity=".6"/><ellipse cx="32" cy="-52" rx="11" ry="6" fill="#e7807b" opacity=".6"/>
+<path d="M-13-37q13 13 26 0" stroke="#8e4444" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M0-47q-17-12-35 5 20 9 35 0 15 9 35 0-18-17-35-5" fill="#fff9ee"/><ellipse cy="-54" rx="13" ry="10" fill="url(#face)"/>
+<path d="M-57-91q3-57 47-61 36-7 67 19l22 24q-25-9-40 7L-57-91" fill="url(#red)"/><path d="M-53-91q53-13 106-2" stroke="url(#fur)" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="80" cy="-106" r="14" fill="url(#fur)"/>
+</g>
+<g transform="translate(530 554) scale(1.42)" filter="url(#shadow)"><use href="#reindeer"/></g>
+<g transform="translate(688 557)" filter="url(#shadow)"><rect x="-28" y="-25" width="56" height="63" rx="8" fill="#b14a56"/><rect x="-32" y="-29" width="64" height="17" rx="5" fill="#d76b73"/><path d="M0-28v66M-29 2h58" stroke="#f4cc77" stroke-width="9"/><path d="M0-28Q-33-61-26-35L0-28Q30-59 28-35Z" fill="none" stroke="#f4cc77" stroke-width="7" stroke-linejoin="round"/></g>
+</svg><canvas id="snow" aria-hidden="true"></canvas><div class="story"><span id="storyText">Die Weihnachtsreise beginnt</span></div></section>
+<section class="count" aria-live="polite"><h2 id="countTitle">Noch einmal schlafen!</h2><p class="subtitle" id="subtitle">Dann kommt der Weihnachtsmann.</p><div id="moons" class="moons" aria-hidden="true"></div></section>
+<div class="actions"><button class="primary" id="speak"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9q4 3 0 6m3-9q7 6 0 12"/></svg>Vorlesen</button><button id="night"><svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/></svg>Gute Nacht</button></div>
+<p id="previewFlag" hidden>Eltern-Vorschau · kein echter Tageswechsel</p>
+<footer><button id="settings">Für Eltern</button><span> · </span><span id="dateText"></span></footer>
+</main>
+<dialog id="dialog"><form id="form"><h2>Für Eltern</h2><label>Vorname (nur auf diesem Gerät)<input id="name" maxlength="24" autocomplete="off" placeholder="Optional"></label><label>Bescherung am 24. Dezember, Uhrzeit<input id="time" type="time" value="17:00" required></label><label>Vorschau: verbleibende Nächte<input id="test" type="number" min="0" max="23" placeholder="Leer = echtes Datum"></label><label class="check"><input id="reduce" type="checkbox"> Weniger Bewegung</label><p class="hint">Keine Konten, keine Tracker. Einstellungen werden nur im Browser gespeichert. Die Reise ist ein Weihnachtsmärchen, kein echter Standort.</p><div class="actions"><button type="button" id="cancel">Schließen</button><button class="primary" type="submit">Speichern</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const iconMoon='<svg viewBox="0 0 40 40"><path d="M26 4a17 17 0 1 0 10 24C23 33 12 18 26 4Z" fill="#fff1c8" stroke="#f5d894" stroke-width="1.5"/><circle cx="31" cy="11" r="2" fill="#fff1c8"/></svg>';
+const iconStar='<svg viewBox="0 0 40 40"><path d="m20 3 5.5 11 12 1.8-8.8 8.5 2.1 12-10.8-5.7-10.8 5.7 2.1-12-8.8-8.5 12-1.8Z" fill="#fff4ca" stroke="#c18c37" stroke-width="1.5"/></svg>';
+let cfg={name:'',time:'17:00',reduce:false};try{Object.assign(cfg,JSON.parse(localStorage.getItem('christmas-settings')||'{}'))}catch{}
+let preview=null,bedtime=false,signature='';
+function civil(y,m,d){return Date.UTC(y,m,d)/86400000}
+function getState(now=new Date()){
+ const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+ const diff=civil(y,11,24)-civil(y,m,d);
+ const [hh,mm]=cfg.time.split(':').map(Number);
+ const arrived=diff===0&&(now.getHours()*60+now.getMinutes()>=hh*60+mm);
+ if(preview!==null)return {days:preview,arrived:false,off:false,after:false,night:bedtime||now.getHours()<7||now.getHours()>=17};
+ return {days:Math.max(0,diff),arrived,off:m!==11,after:diff<0,night:bedtime||now.getHours()<7||now.getHours()>=17};
+}
+function stageText(n){if(n>=18)return 'Die Wichtel bereiten alles vor';if(n>=12)return 'Die Rentiere machen sich bereit';if(n>=8)return 'Die Geschenke werden eingeladen';if(n>=5)return 'Der Schlitten ist fast bereit';if(n>=2)return 'Bald ist alles fertig';if(n===1)return 'Nur noch eine Nacht';return 'Heute ist Weihnachten!'}
+const route=$('route'),length=route.getTotalLength(),dots=$('routeDots');
+for(let i=0;i<=23;i++){const p=route.getPointAtLength(length*i/23),c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',i%3===0?5:3);c.setAttribute('stroke','#fff3c8');c.setAttribute('stroke-width','1');dots.append(c)}
+for(let i=0;i<42;i++){const s=document.createElementNS(NS,'use');s.setAttribute('href','#star');s.setAttribute('transform','translate('+((i*137+31)%900)+' '+((i*83+21)%220)+') scale('+(i%7===0?.36:.17)+')');if(i%3===0)s.setAttribute('class','twinkle');s.style.animationDelay=(i%5*.3)+'s';$('skyStars').append(s)}
+function render(){
+ const s=getState(),n=s.days, key=JSON.stringify([s,cfg,preview]);if(key===signature)return;signature=key;
+ $('heading').textContent=cfg.name?cfg.name+'s Weihnachtszauber':'Weihnachtszauber';
+ $('homeLabel').textContent='Dein Zuhause';
+ $('stage').classList.toggle('day',!s.night);$('previewFlag').hidden=preview===null;
+ $('dateText').textContent=new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long'}).format(new Date());
+ let title,sub='Dann kommt der Weihnachtsmann.',story=stageText(n);
+ if(s.off){title='Bald ist wieder Advent!';sub='Im Dezember beginnt die Weihnachtsreise.';story='Der Nordpol wartet';}
+ else if(s.after){title='Frohe Weihnachten!';sub='Die Reise ist zu Ende.';story='Der Weihnachtsmann ruht sich aus';}
+ else if(s.arrived){title='Frohe Weihnachten!';sub='Heute ist Bescherung.';story='Der Schlitten hat sein Ziel erreicht';}
+ else if(n===0){title='Heute ist es so weit!';sub='Heute kommt der Weihnachtsmann.'}
+ else if(n===1)title='Noch einmal schlafen!';
+ else title='Noch '+n+'-mal schlafen!';
+ $('countTitle').textContent=title;$('subtitle').textContent=sub;$('storyText').textContent=story;
+ const passed=s.off?0:s.after||s.arrived?23:Math.min(23,Math.max(0,23-n));
+ const pos=s.off?0:s.after||s.arrived?1:n===0?.97:passed/23*.94;
+ const p=route.getPointAtLength(length*pos);$('sleigh').setAttribute('transform','translate('+p.x+' '+p.y+')');
+ Array.from(dots.children).forEach((el,i)=>el.setAttribute('fill',i/23<=pos?'#ffcd76':'#6284a0'));
+ $('moons').replaceChildren();
+ if(!s.off&&!s.after){const total=Math.min(23,Math.max(10,n));const remaining=Math.min(total,n);for(let i=0;i<total;i++){let t=document.createElement('span');t.className='token'+(i<total-remaining?' done':'');t.innerHTML=i<total-remaining?iconStar:iconMoon;$('moons').append(t)}}
+ $('night').textContent=bedtime?'Zurück zur Reise':'Gute Nacht';
+ document.documentElement.classList.toggle('reduced',cfg.reduce);document.documentElement.style.setProperty('--motion',cfg.reduce?'none':'');
+}
+function say(text){if(!('speechSynthesis' in window)){alert(text);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.84;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{alert(text)}}
+$('speak').onclick=()=>say((cfg.name?'Hallo '+cfg.name+'! ':'Hallo! ')+$('countTitle').textContent+' '+$('subtitle').textContent);
+$('night').onclick=()=>{bedtime=!bedtime;render();if(bedtime){const s=getState();say('Schlaf gut'+(cfg.name?', '+cfg.name:'')+'. '+(s.days>0&&!s.off?'Morgen ist Weihnachten wieder ein Stück näher.':'Träum etwas Schönes.'))}};
+$('settings').onclick=()=>{$('name').value=cfg.name;$('time').value=cfg.time;$('reduce').checked=cfg.reduce;$('test').value=preview===null?'':preview;$('dialog').showModal()};
+$('cancel').onclick=()=>$('dialog').close();
+$('form').onsubmit=e=>{e.preventDefault();cfg={name:$('name').value.trim(),time:$('time').value,reduce:$('reduce').checked};preview=$('test').value===''?null:Number($('test').value);try{localStorage.setItem('christmas-settings',JSON.stringify(cfg))}catch{}$('dialog').close();render()};
+const reducedStyle=document.createElement('style');reducedStyle.textContent='.reduced *, .reduced *::before,.reduced *::after{animation:none!important;transition:none!important}';document.head.append(reducedStyle);
+const canvas=$('snow'),ctx=canvas.getContext('2d');let w=0,h=0,last=0;
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
+const flakes=Array.from({length:64},(_,i)=>({x:(i*137%997)/997,y:(i*251%991)/991,r:1+(i%4)*.5,v:.025+(i%6)*.008}));
+function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;ctx.clearRect(0,0,w,h);if(!cfg.reduce&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){for(const f of flakes){f.y=(f.y+dt*f.v)%1;ctx.beginPath();ctx.fillStyle='rgba(255,255,255,.7)';ctx.arc((f.x*w+Math.sin(t*.0007+f.y*7)*12+w)%w,f.y*h,f.r,0,Math.PI*2);ctx.fill()}}requestAnimationFrame(frame)}
+resize();addEventListener('resize',resize);requestAnimationFrame(frame);render();setInterval(render,15000);document.addEventListener('visibilitychange',render);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
