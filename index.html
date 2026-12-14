@@ -8,7 +8,7 @@ header{text-align:center}h1{font-size:clamp(24px,4vw,44px);line-height:1.1;margi
 .hero{position:relative;overflow:hidden;border-radius:32px;aspect-ratio:1;border:2px solid #e6d5aa80;box-shadow:0 12px 45px #06112470;background:radial-gradient(circle at 75% 19%,#f8e4ae 0 8%,transparent 8.5%),linear-gradient(145deg,#172748,#526e92 65%,#cbd9e6)}
 .art{position:absolute;inset:0;background-size:300% 200%;background-repeat:no-repeat;background-position:0 0;display:none}
 .hero.ready .art{display:block;animation:storyFrames 10s steps(1,end) infinite}.hero.ready .fallback{display:none}
-@keyframes storyFrames{0%,20%{background-position:0 0}20%,31%{background-position:50% 0}31%,43%{background-position:100% 0}43%,53%{background-position:0 100%}53%,64%{background-position:50% 100%}64%,76%{background-position:100% 100%}76%,100%{background-position:0 0}}
+@keyframes storyFrames{0%,100%{background-position:0 0}20%{background-position:50% 0}32%{background-position:100% 0}44%{background-position:0 100%}56%{background-position:50% 100%}68%{background-position:100% 100%}82%{background-position:50% 0}}
 .fallback{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:24px;text-align:center}.fallback svg{width:80%;max-width:320px}.fallback p{font-size:15px;max-width:240px;color:#e4e6ed}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,#101d3c26,transparent 35%);pointer-events:none}
@@ -25,7 +25,7 @@ footer{text-align:center;font-size:12px;color:#bacbdb}footer button{border:0;bac
 dialog{background:#203652;color:#fff4df;border:1px solid #e5ce99;border-radius:25px;padding:20px;width:min(92vw,480px);max-height:88svh;overflow:auto}dialog::backdrop{background:#080e1ccb}dialog h2{font-size:25px}label{display:grid;gap:6px;margin:12px 0;font-size:14px}input,select{font:inherit;padding:10px;border-radius:10px;background:#fff;color:#203652;border:1px solid #bdc9d6;max-width:100%;width:100%}input[type=checkbox]{width:auto}.check{display:flex;align-items:center}.hint{font-size:12px;line-height:1.5;color:#c4d6e5}hr{border:0;border-top:1px solid #ffffff30;margin:17px 0}.status{font-size:12px;color:#ffe1a0;min-height:18px;margin:8px 0}
 #previewFlag{font-size:12px;text-align:center;color:#ffdf9a}#previewFlag[hidden]{display:none}
 .bedtime .art,.reduced .art{animation:none!important}.bedtime .hero{filter:brightness(.8) saturate(.85)}.reduced *{animation:none!important;transition:none!important}
-@media(min-width:740px) and (orientation:landscape){main{grid-template-columns:1.12fr 1fr;gap:18px;max-width:1160px;min-height:100svh}header,footer{grid-column:1/-1}.hero{max-height:calc(100svh - 110px);width:100%;aspect-ratio:1;justify-self:center}.panel{gap:10px}.sleepArt{height:55px}.paper{padding:10px 12px 13px}.routeCard{padding-top:8px}.moon{width:clamp(29px,4.7vw,45px);height:clamp(29px,4.7vw,45px)}}
+@media(min-width:740px) and (orientation:landscape){main{grid-template-columns:1.12fr 1fr;gap:18px;max-width:1160px;min-height:100svh}header,footer{grid-column:1/-1}.hero{width:min(100%,calc(100svh - 110px));aspect-ratio:1;justify-self:center}.panel{gap:10px}.sleepArt{height:55px}.paper{padding:10px 12px 13px}.routeCard{padding-top:8px}.moon{width:clamp(29px,4.7vw,45px);height:clamp(29px,4.7vw,45px)}}
 @media(max-width:480px){main{gap:10px}.hero{border-radius:24px}.paper{border-radius:24px}.sleepArt{height:55px}.actions button{font-size:14px}.routeCard{padding:9px 10px 3px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
@@ -71,7 +71,7 @@ function render(){
  else if(s.after||s.arrived){title='Frohe Weihnachten!';sub='Der Schlitten ist angekommen.';story='Endlich Weihnachten';}
  else if(n===0)sub='Heute ist es so weit!';
  $('countTitle').textContent=title;$('subtitle').textContent=sub;$('story').textContent=story;$('routeTitle').textContent=s.arrived||s.after?'Am Ziel!':'Er kommt jeden Tag näher';
- const startN=Math.max(10,Math.min(23,n)),pos=s.off?0:s.arrived||s.after?1:n===0?.97:Math.max(0,(startN-n)/startN)*.94;
+ const startN=23,pos=s.off?0:s.arrived||s.after?1:n===0?.97:Math.max(0,(startN-n)/startN)*.94;
  const p=route.getPointAtLength(pos*len);route.setAttribute('stroke-dasharray',Math.max(.001,pos*len)+' '+(len+1));$('sled').style.transform='translate('+p.x+'px,'+p.y+'px)';
  $('moons').replaceChildren();if(!s.off&&!s.after)for(let i=0;i<n;i++){const m=document.createElement('span');m.className='moon'+(i===0?' first':'');m.innerHTML=iconMoon;$('moons').append(m)}
  loadVoice(keyFor(s));
@@ -86,7 +86,7 @@ async function clipStatus(){const key=$('clipDay').value;$('scriptText').textCon
 $('clipDay').onchange=clipStatus;
 $('clip').onchange=async()=>{const f=$('clip').files[0];if(!f)return;if(f.size>15000000){$('voiceStatus').textContent='Datei zu groß (maximal 15 MB).';return}const key=$('clipDay').value;const ok=await put('voice-'+key,f);await clipStatus();if(!ok)$('voiceStatus').textContent='Aufnahme nur für diese Sitzung gespeichert.';loadVoice(keyFor(getState()))};
 $('removeClip').onclick=async()=>{await put('voice-'+$('clipDay').value,null);clipStatus();loadVoice(keyFor(getState()))};
-$('voice').onclick=()=>{const a=$('narration');a.currentTime=0;$('score').volume=.07;a.play().catch(()=>{$('score').volume=.22})};$('narration').onended=()=>{$('score').volume=.22};$('narration').onpause=()=>{$('score').volume=.22};
+$('voice').onclick=()=>{const a=$('narration');a.currentTime=0;a.play().then(()=>{$('score').volume=.07}).catch(()=>{$('score').volume=.22})};$('narration').onended=()=>{$('score').volume=.22};$('narration').onpause=()=>{$('score').volume=.22};
 $('music').onclick=()=>{const a=$('score');if(a.paused){a.play().catch(()=>{})}else a.pause()};$('score').onplay=()=>{$('music').querySelector('span').textContent='Musik aus'};$('score').onpause=()=>{$('music').querySelector('span').textContent='Musik'};
 $('night').onclick=()=>{bedtime=!bedtime;render()};
 $('settings').onclick=()=>{$('name').value=cfg.name;$('time').value=cfg.time;$('reduce').checked=cfg.reduce;$('test').value=preview===null?'':preview;$('clipDay').value=keyFor(getState());clipStatus();$('dialog').showModal()};
