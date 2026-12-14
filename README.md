@@ -18,4 +18,4 @@ Alternativ lokal über einen HTTP-Server, z. B. python -m http.server 8000.
 Eigene mehrschichtige SVG-Vektorgrafiken, CSS-Animationen und Canvas-Schneefall. Die Schlittenposition basiert ausschließlich auf dem Kalenderdatum, nicht auf einer laufenden Animation. Die Reise ist ein illustriertes Märchen, kein Live-Tracking.
 
 ## Stand
-Version 0.1.0: erste Umsetzung. Noch kein gerätespezifischer Safari-Test, keine gerenderten 3D-Assets, keine aufgezeichnete Weihnachtsmannstimme.
+Version 0.2.0: vereinfachtes Bilderbuch für Kleinkinder. Genau ein Schlafmond pro verbleibender Nacht, schlafender Teddybär, größere Schaltflächen, Antippen der Szene zum Vorlesen, sanftere Animationen, animierter Tageswechsel bei erneutem Besuch am Folgetag und leuchtender Weg. Datumstests für 14./15./23./24./25. Dezember, Januar und Vorschau erfolgreich; JavaScript-Syntax geprüft. Noch kein gerätespezifischer Safari-Test, keine gerenderten 3D-Assets, keine aufgezeichnete Weihnachtsmannstimme.
