@@ -48,7 +48,7 @@ h2{font-size:clamp(27px,4.6vw,48px);letter-spacing:-.045em}.subtitle{color:#7157
 .wave{transform-origin:63px -9px;animation:wave 6s ease-in-out infinite}.breathe{transform-box:fill-box;transform-origin:bottom center;animation:breathe 4s ease-in-out infinite}.aurora{animation:aurora 9s ease-in-out infinite alternate}.stage.bedtime .wave,.stage.bedtime .bob{animation:none}
 .stage.arrived #homeGlow{opacity:1}.stage.arrived #homeGlow circle{animation:glow 2.8s ease-in-out infinite alternate}
 .stage.bedtime .twinkle{animation-duration:5s}.stage.bedtime{filter:saturate(.78)}
-@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(11deg)}75%,95%{transform:rotate(-5deg)}}@keyframes breathe{50%{transform:scale(1.015,.985)}}@keyframes aurora{to{opacity:.3;transform:translateY(-13px)}}
+@keyframes morning{0%{opacity:.55;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}.morning{animation:morning 1.4s ease-out both}@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(11deg)}75%,95%{transform:rotate(-5deg)}}@keyframes breathe{50%{transform:scale(1.015,.985)}}@keyframes aurora{to{opacity:.3;transform:translateY(-13px)}}
 @media(min-width:760px) and (orientation:landscape){main{grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr auto auto auto;min-height:100svh;align-content:center}.stage{grid-row:2/5;align-self:center}.count{align-self:end}.actions{align-self:start}header,footer{grid-column:1/-1}.sleepIllustration{height:clamp(52px,8vh,92px)}.count h2{font-size:clamp(25px,4vw,47px)}}
 @media(max-width:480px){main{gap:9px}.stage{border-radius:22px}.count{border-radius:24px;padding-top:8px}.sleepIllustration{height:60px}.actions button{min-height:54px;padding:8px 12px}footer{font-size:11px}}
 </style></head>
@@ -117,7 +117,7 @@ const NS='http://www.w3.org/2000/svg';
 const iconMoon='<svg viewBox="0 0 40 40"><path d="M26 4a17 17 0 1 0 10 24C23 33 12 18 26 4Z" fill="#fff1c8" stroke="#f5d894" stroke-width="1.5"/><circle cx="31" cy="11" r="2" fill="#fff1c8"/></svg>';
 const iconStar='<svg viewBox="0 0 40 40"><path d="m20 3 5.5 11 12 1.8-8.8 8.5 2.1 12-10.8-5.7-10.8 5.7 2.1-12-8.8-8.5 12-1.8Z" fill="#fff4ca" stroke="#c18c37" stroke-width="1.5"/></svg>';
 let cfg={name:'',time:'17:00',reduce:false};try{Object.assign(cfg,JSON.parse(localStorage.getItem('christmas-settings')||'{}'))}catch{}
-let preview=null,bedtime=false,signature='';
+let preview=null,bedtime=false,signature='',lastJourney=null;try{lastJourney=JSON.parse(localStorage.getItem('christmas-journey')||'null')}catch{}
 function civil(y,m,d){return Date.UTC(y,m,d)/86400000}
 function getState(now=new Date()){
  const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
@@ -147,7 +147,13 @@ function render(){
  $('countTitle').textContent=title;$('subtitle').textContent=sub;$('storyText').textContent=story;
  const passed=s.off?0:s.after||s.arrived?23:Math.min(23,Math.max(0,23-n));
  const pos=s.off?0:s.after||s.arrived?1:n===0?.97:passed/23*.94;
- const p=route.getPointAtLength(length*pos);$('sleigh').style.transform='translate('+p.x+'px,'+p.y+'px)';
+ const p=route.getPointAtLength(length*pos),sleigh=$('sleigh');
+ const today=new Date(),dateKey=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+ const previous=lastJourney;
+ const animate=preview===null&&!s.off&&!s.after&&previous&&previous.year===today.getFullYear()&&previous.date!==dateKey&&previous.days===n+1&&!cfg.reduce&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(animate){const oldPos=Math.max(0,23-previous.days)/23*.94,old=route.getPointAtLength(length*oldPos);sleigh.style.transition='none';sleigh.style.transform='translate('+old.x+'px,'+old.y+'px)';sleigh.getBoundingClientRect();sleigh.style.transition='';sleigh.style.transform='translate('+p.x+'px,'+p.y+'px)';$('countTitle').classList.remove('morning');void $('countTitle').offsetWidth;$('countTitle').classList.add('morning')}
+ else{sleigh.style.transition='none';sleigh.style.transform='translate('+p.x+'px,'+p.y+'px)';}
+ if(preview===null&&!s.off&&!s.after){lastJourney={date:dateKey,year:today.getFullYear(),days:n};try{localStorage.setItem('christmas-journey',JSON.stringify(lastJourney))}catch{}}
  $('routeLit').setAttribute('stroke-dasharray',Math.max(.001,length*pos)+' '+(length+1));Array.from(dots.children).forEach((el,i)=>el.setAttribute('fill',i/23<=pos?'#ffcd76':'#6284a0'));
  $('moons').replaceChildren();
  if(!s.off&&!s.after){for(let i=0;i<n;i++){let t=document.createElement('span');t.className='token'+(i===0?' first':'');t.innerHTML=iconMoon;$('moons').append(t)}if(n===0){let t=document.createElement('span');t.className='token done';t.innerHTML=iconStar;$('moons').append(t)}}
